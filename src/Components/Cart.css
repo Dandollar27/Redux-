@@ -6,12 +6,11 @@
   gap: 30px;
 }
 
-/* LEFT SIDE */
+
 .CartBodyL {
   width: 70%;
 }
 
-/* HEADER */
 .CartBodyLT {
   margin-bottom: 20px;
 }
@@ -22,7 +21,7 @@
   margin-bottom: 15px;
 }
 
-/* TABLE HEADER */
+
 .CartBodyLTDiv {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr 1fr;
@@ -36,7 +35,7 @@
   font-weight: 500;
 }
 
-/* CART ITEM */
+
 .CartBodyLDCont {
   display: flex;
   justify-content: space-between;
@@ -47,7 +46,7 @@
   border: 1px solid #ddd;
 }
 
-/* LEFT ITEM */
+
 .CartBodyLDContL {
   width: 65%;
 }
@@ -77,7 +76,7 @@
   margin-top: 5px;
 }
 
-/* QUANTITY */
+
 .CartBodyLDContLDown {
   margin-top: 20px;
 }
@@ -117,7 +116,6 @@
   cursor: pointer;
 }
 
-/* RIGHT ITEM */
 .CartBodyLDContR {
   width: 30%;
   display: flex;
@@ -149,7 +147,6 @@
   color: white;
 }
 
-/* RIGHT SIDE SUMMARY */
 .Cont-container {
   width: 30%;
 }
@@ -161,7 +158,6 @@
   border: 1px solid #ddd;
 }
 
-/* SUBTOTAL */
 .Suprise {
   display: flex;
   justify-content: space-between;
@@ -183,7 +179,7 @@
   color: #777;
 }
 
-/* POLICY */
+
 .policy {
   display: flex;
   align-items: flex-start;
@@ -201,7 +197,7 @@
   font-weight: 600;
 }
 
-/* BUTTON */
+
 .Pointer {
   width: 100%;
   margin-top: 25px;

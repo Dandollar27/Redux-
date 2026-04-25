@@ -2,24 +2,31 @@ import React, { useContext } from "react";
 import "./Cart.css";
 import { AppContext } from "../context/AppContext";
 import { useNavigate } from "react-router-dom";
+import {useSelector} from "react-redux"
+import { useDispatch } from "react-redux";
+import { minusOne,addOne } from "../store/CartSlice";
 
-const Cart = () => {
+
+const Cart = () => {  
   const { cart, dispatch } = useContext(AppContext);
   const nav = useNavigate();
+  const cartItemsFromRedux = useSelector((state) =>state.cart);
+  const dispatchOne = useDispatch();
+  
 
-  if (cart.length === 0) {
-    return (
-      <div className="Empty_cart_holder">
-        <h2 className="Empty_cart">YOUR CART IS EMPTY </h2>
-        <h2 className="Suggest_cart">PLEASE PICK AN ITEM</h2>
-        <div className="GO_Back">
-          <button onClick={() => nav("/Home")} className="Main_button">
-            GO Back To Store
-          </button>
-        </div>
-      </div>
-    );
-  }
+  // if (cart.length === 0) {
+  //   return (
+  //     <div className="Empty_cart_holder">
+  //       <h2 className="Empty_cart">YOUR CART IS EMPTY </h2>
+  //       <h2 className="Suggest_cart">PLEASE PICK AN ITEM</h2>
+  //       <div className="GO_Back">
+  //         <button onClick={() => nav("/Home")} className="Main_button">
+  //           GO Back To Store
+  //         </button>
+  //       </div>
+  //     </div>
+  //   );
+  // }
 
   return (
     <section className="CartBody">
@@ -38,7 +45,7 @@ const Cart = () => {
         </div>
 
         <div className="CartBodyLD">
-          {cart.map((item) => (
+          {cartItemsFromRedux.map((item) => (
             <div className="CartBodyLDCont" key={item.id}>
               <div className="CartBodyLDContL">
                 <div className="CartBodyLDContLUp">
@@ -60,29 +67,15 @@ const Cart = () => {
                   <h1 className="CartBodyLDContLDownH1">Quantity</h1>
 
                   <div className="CartBodyLDContLDownDiv">
-                    <button
-                      onClick={() =>
-                        dispatch({
-                          type: "DECREASE_QUANTITY",
-                          payload: item.id,
-                        })
-                      }
-                    >
-                      -
-                    </button>
+                  <button onClick={() => dispatch(minusOne(item.id))}>
+                   -
+                </button>
 
-                    <h2>{item.quantity}</h2>
+               <h2>{item.quantity}</h2>
 
-                    <button
-                      onClick={() =>
-                        dispatch({
-                          type: "INCREASE_QUANTITY",
-                          payload: item.id,
-                        })
-                      }
-                    >
-                      +
-                    </button>
+            <button onClick={() => dispatchOne(addOne(item.id))}>
+               +
+            </button>
                   </div>
 
                   <button className="CartBodyLDContLDownBtn">

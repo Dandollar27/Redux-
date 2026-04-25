@@ -2,10 +2,13 @@ import React, { useContext } from "react";
 import "./Header.css";
 import { useNavigate } from "react-router-dom";
 import { AppContext } from "../context/AppContext";
+import { useSelector } from "react-redux";
 
 const Header = () => {
   const nav = useNavigate();
   const { cart } = useContext(AppContext);
+  const cartItems = useSelector((state) => state.cart)
+
   return (
     <div className="figma">
       <article className="groceies">
@@ -34,7 +37,7 @@ const Header = () => {
         <div className="btnWrap">
           <div className="cartBox" onClick={() => nav("/cart")}>
             <span className="cartIcon">🛒</span>
-            <span className="cartCount">{cart.length}</span>
+            <span className="cartCount">{cartItems.length}</span>
           </div>
 
           <button onClick={() => nav("/register")} className="registerBtn">

@@ -20,7 +20,7 @@ const AppProvider = ({children}) => {
               if (existingCart === -1) {
                 const newItem = {...action.payload, quantity: 1, cartId: Date.now()}
                 return [...state, newItem]
-              } else{
+               } else{
                 return state.map((item, index) => {
                   if (index === existingCart) {
                     return{...item, quantity: item.quantity + 1}
