@@ -1,39 +1,35 @@
-import React, { useContext } from "react";
+import React from "react";
 import "./Cart.css";
-import { AppContext } from "../context/AppContext";
 import { useNavigate } from "react-router-dom";
-import {useSelector} from "react-redux"
-import { useDispatch } from "react-redux";
-import { minusOne,addOne } from "../store/CartSlice";
+import { useSelector, useDispatch } from "react-redux";
+import { minusOne, addOne, removeItem } from "../store/CartSlice";
 
-
-const Cart = () => {  
-  const { cart, dispatch } = useContext(AppContext);
+const Cart = () => {
   const nav = useNavigate();
-  const cartItemsFromRedux = useSelector((state) =>state.cart);
-  const dispatchOne = useDispatch();
-  
+  const cartItems = useSelector((state) => state.cart);
+  const dispatch = useDispatch();
 
-  // if (cart.length === 0) {
-  //   return (
-  //     <div className="Empty_cart_holder">
-  //       <h2 className="Empty_cart">YOUR CART IS EMPTY </h2>
-  //       <h2 className="Suggest_cart">PLEASE PICK AN ITEM</h2>
-  //       <div className="GO_Back">
-  //         <button onClick={() => nav("/Home")} className="Main_button">
-  //           GO Back To Store
-  //         </button>
-  //       </div>
-  //     </div>
-  //   );
-  // }
+  if (cartItems.length === 0) {
+    return (
+      <div className="Empty_cart_holder">
+        <h2 className="Empty_cart">YOUR CART IS EMPTY</h2>
+        <h2 className="Suggest_cart">PLEASE PICK AN ITEM</h2>
+        <div className="GO_Back">
+          <button onClick={() => nav("/Home")} className="Main_button">
+            GO Back To Store
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <section className="CartBody">
       <div className="CartBodyL">
         <div className="CartBodyLT">
           <h1 className="CartBodyLTH1">
-            Your Cart ({cart.length} {cart.length === 1 ? "item" : "items"})
+            Your Cart ({cartItems.length}{" "}
+            {cartItems.length === 1 ? "item" : "items"})
           </h1>
 
           <div className="CartBodyLTDiv">
@@ -45,7 +41,7 @@ const Cart = () => {
         </div>
 
         <div className="CartBodyLD">
-          {cartItemsFromRedux.map((item) => (
+          {cartItems.map((item) => (
             <div className="CartBodyLDCont" key={item.id}>
               <div className="CartBodyLDContL">
                 <div className="CartBodyLDContLUp">
@@ -67,15 +63,21 @@ const Cart = () => {
                   <h1 className="CartBodyLDContLDownH1">Quantity</h1>
 
                   <div className="CartBodyLDContLDownDiv">
-                  <button onClick={() => dispatch(minusOne(item.id))}>
-                   -
-                </button>
+                  
+                    <button
+                      onClick={() => dispatch(minusOne(item.id))}
+                    >
+                      -
+                    </button>
 
-               <h2>{item.quantity}</h2>
+                    <h2>{item.quantity}</h2>
 
-            <button onClick={() => dispatchOne(addOne(item.id))}>
-               +
-            </button>
+                    
+                    <button
+                      onClick={() => dispatch(addOne(item.id))}
+                    >
+                      +
+                    </button>
                   </div>
 
                   <button className="CartBodyLDContLDownBtn">
@@ -88,13 +90,9 @@ const Cart = () => {
                 <p>₦ {item.price}</p>
                 <p>₦ {item.price * item.quantity}</p>
 
+              
                 <button
-                  onClick={() =>
-                    dispatch({
-                      type: "REMOVE_FROM_CART",
-                      payload: item.id,
-                    })
-                  }
+                  onClick={() => dispatch(removeItem(item.id))}
                 >
                   Remove
                 </button>
@@ -112,15 +110,21 @@ const Cart = () => {
             <h4>Subtotal:</h4>
             <p>
               ₦{" "}
-              {cart.reduce((acc, item) => acc + item.price * item.quantity, 0)}
+              {cartItems.reduce(
+                (acc, item) => acc + item.price * item.quantity,
+                0
+              )}
             </p>
             <span className="measure">0.5kg</span>
           </div>
 
           <label className="policy">
             <input type="checkbox" />
-            i have read the instruction above and <br />i agree to
-            <span className="policy-link">Groceria's Return Policy</span>
+            i have read the instruction above and <br />
+            i agree to
+            <span className="policy-link">
+              Groceria's Return Policy
+            </span>
           </label>
 
           <button className="Pointer">Proceed to checkout</button>

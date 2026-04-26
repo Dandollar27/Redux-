@@ -1,51 +1,61 @@
-import { createSlice } from '@reduxjs/toolkit'
+import { createSlice } from "@reduxjs/toolkit";
+
+const initialState = [];
 
 const cartRedux = createSlice({
-    name: 'cart',
-    initialState: [],
-    //     {
-    //         priceRange:20,
-    //         name:'Product 1',
-    //         id: 1,
-    //         Image:'',
-    //         description:'This is a sample product description',
-    //         quantity:1
-    // }],
-    reducers:{
-        addToCart: (state, action) => {
-            const existingCart = state.findIndex(item => item.id === action.payload.id)
-              if (existingCart === -1) {
-                const newItem = {...action.payload, quantity: 1, cartId: Date.now()}
-                return [...state, newItem]
-               } else{
-                return state.map((item, index) => {
-                  if (index === existingCart) {
-                    return{...item, quantity: item.quantity + 1}
-                  }
-                  return item;
-                });
-              }
-        },
-        addOne: (state, action) => {
-               return state.map(item => {
-               if (item.id === action.payload) {
-               return { ...item, quantity: item.quantity + 1 };
-                }
-                return item;
-                });
-             },
-             minusOne: (state, action) => {
-              return state
-                .map(item => {
-                  if (item.id === action.payload) {
-                    return { ...item, quantity: item.quantity - 1 };
-                  }
-                  return item;
-                })
-                .filter(item => item.quantity > 0); // remove when 0
-            }
-    }
-})
+  name: "cart",
+  initialState,
+  reducers: {
+    addToCart: (state, action) => {
+      const existingItem = state.find(
+        (item) => item.id === action.payload.id
+      );
 
-export const {addToCart, addOne, minusOne} = cartRedux.actions;
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        state.push({ ...action.payload, quantity: 1 });
+      }
+    },
+
+    addOne: (state, action) => {
+      const item = state.find(
+        (item) => item.id === action.payload
+      );
+      if (item) {
+        item.quantity += 1;
+      }
+    },
+
+    minusOne: (state, action) => {
+      const item = state.find(
+        (item) => item.id === action.payload
+      );
+
+      if (item) {
+        if (item.quantity > 1) {
+          item.quantity -= 1;
+        } else {
+          return state.filter(
+            (i) => i.id !== action.payload
+          );
+        }
+      }
+    },
+
+    removeItem: (state, action) => {
+      return state.filter(
+        (item) => item.id !== action.payload
+      );
+    },
+  },
+});
+
+export const {
+  addToCart,
+  addOne,
+  minusOne,
+  removeItem,
+} = cartRedux.actions;
+
 export default cartRedux.reducer;
